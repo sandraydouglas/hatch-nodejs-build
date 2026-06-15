@@ -1,5 +1,6 @@
 import glob
 import json
+import os
 import platform
 import shutil
 import sys
@@ -181,6 +182,24 @@ class NodeJsBuildHook(BuildHookInterface):
         }
         return [token.format(**tokens) for token in command]
 
+    def _node_env(self) -> dict[str, str]:
+        """Return a copy of ``os.environ`` with the Node.js bin directory
+        prepended to ``PATH``.
+
+        ``npm`` is a shell script whose shebang (``#!/usr/bin/env node``)
+        requires ``node`` to be resolvable via ``PATH``.  When the plugin
+        downloads Node.js to its cache, the cache directory is not on
+        ``PATH``, so child processes like ``npm`` fail with *ENOENT*.
+        Injecting the directory fixes this for both system and cached
+        installations.
+        """
+        if self.node_executable is None:
+            return dict(os.environ)
+        node_bin = str(Path(self.node_executable).resolve().parent)
+        env = dict(os.environ)
+        env["PATH"] = node_bin + os.pathsep + env.get("PATH", "")
+        return env
+
     def _run_command(self, tag: str, tokens: list[str]):
         command = self.format_tokens(tokens)
         self.app.display_waiting(f"Running {tag} command: '{' '.join(command)}'")
@@ -192,6 +211,7 @@ class NodeJsBuildHook(BuildHookInterface):
             command,
             cwd=cwd,
             check=True,
+            env=self._node_env(),
         )
         self.app.display_mini_header(f"hatch-nodejs-build")
         self.app.display_info(f"{tag.title()} command finished.")
