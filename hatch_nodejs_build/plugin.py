@@ -61,11 +61,17 @@ class NodeJsBuildHook(BuildHookInterface):
             .absolute()
             .resolve()
         )
-        self.app.display_info(
-            f"Copying artifacts from '{artifact_dir}'\n to '{bundled_dir}'..."
-        )
 
-        shutil.copytree(artifact_dir, bundled_dir, dirs_exist_ok=True)
+        if artifact_dir == bundled_dir:
+            self.app.display_info(
+                f"Artifacts already in target directory '{bundled_dir}', skipping copy."
+            )
+        else:
+            self.app.display_info(
+                f"Copying artifacts from '{artifact_dir}'\n to '{bundled_dir}'..."
+            )
+            shutil.copytree(artifact_dir, bundled_dir, dirs_exist_ok=True)
+
         build_data["artifacts"].append(bundled_dir)
 
         if self.plugin_config.inline_bundle:
