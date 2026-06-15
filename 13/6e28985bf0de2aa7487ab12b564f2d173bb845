@@ -1,0 +1,20 @@
+hatch_nodejs_build/cache.py
+  s_be4cc01dc900b7::t_8039ca1821dac9 112-113,116-118,120-123
+  s_be4cc01dc900b7::t_1a7001744aad38 131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "136e28985bf0de2aa7487ab12b564f2d173bb845",
+  "prompts": {},
+  "sessions": {
+    "s_be4cc01dc900b7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c3c9e53f-6c29-40ce-b995-fa6ad818a125",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "sandraydouglas <58943237+sandraydouglas@users.noreply.github.com>"
+    }
+  }
+}
