@@ -118,8 +118,10 @@ class NodeCache:
             platform_tag = "linux"
         file_name = f"node-{version}-{platform_tag}-{arch}.{ext}"
         candidate = f"{platform_tag}-{arch}"
-        if sys.platform == "win32" or sys.platform == "darwin":
-            candidate += f"-{ext}"
+        if sys.platform == "win32":
+            candidate += f"-{ext.replace('.', '')}"
+        elif sys.platform == "darwin":
+            candidate += "-tar"
 
         if candidate not in files:
             raise RuntimeError(
@@ -146,6 +148,9 @@ class NodeCache:
         if ext == "zip":
             with zipfile.ZipFile(archive_path, "r") as zip_ref:
                 zip_ref.extractall(self.cache_dir)
+        elif ext == "tar.gz":
+            with tarfile.open(archive_path, "r:gz") as tar_ref:
+                tar_ref.extractall(self.cache_dir)
         else:
             with tarfile.open(archive_path, "r:xz") as tar_ref:
                 tar_ref.extractall(self.cache_dir)
