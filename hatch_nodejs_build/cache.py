@@ -109,15 +109,18 @@ class NodeCache:
 
         if sys.platform == "win32":
             ext = "zip"
-            platform_tag = "win"
+            index_tag = "win"
+            file_tag = "win"
         elif sys.platform == "darwin":
             ext = "tar.gz"
-            platform_tag = "osx"
-        else:  # assume linux
+            index_tag = "osx"
+            file_tag = "darwin"
+        else:
             ext = "tar.xz"
-            platform_tag = "linux"
-        file_name = f"node-{version}-{platform_tag}-{arch}.{ext}"
-        candidate = f"{platform_tag}-{arch}"
+            index_tag = "linux"
+            file_tag = "linux"
+        file_name = f"node-{version}-{file_tag}-{arch}.{ext}"
+        candidate = f"{index_tag}-{arch}"
         if sys.platform == "win32":
             candidate += f"-{ext.replace('.', '')}"
         elif sys.platform == "darwin":
@@ -125,7 +128,7 @@ class NodeCache:
 
         if candidate not in files:
             raise RuntimeError(
-                f"No binary available for {platform_tag}-{arch} in Node.js {version}. Options: {files}"
+                f"No binary available for {index_tag}-{arch} in Node.js {version}. Options: {files}"
             )
 
         if app:
